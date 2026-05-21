@@ -1,0 +1,202 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Create Book
+{% endblock %}
+
+{% block content %}
+
+{% if session.get('role') != 'admin' %}
+
+    <div class="alert alert-danger text-center">
+
+        Only admins can create books.
+
+    </div>
+
+{% else %}
+
+<div class="form-container">
+
+    <div class="card">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <h1>
+                Create Book
+            </h1>
+
+            <span class="badge bg-danger">
+
+                ADMIN
+
+            </span>
+
+        </div>
+
+        <form method="POST">
+
+            <div class="text-center mb-4">
+
+                <img
+                    src="https://placehold.co/300x400"
+                    class="img-fluid rounded"
+                    style="
+                        height: 300px;
+                        object-fit: cover;
+                    "
+                >
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Book Title
+                </label>
+
+                <input
+                    type="text"
+                    name="title"
+                    class="form-control"
+                    required
+                >
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Image Name
+                </label>
+
+                <input
+                    type="text"
+                    name="image"
+                    class="form-control"
+                    placeholder="book1.png.jpg"
+                    required
+                >
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Publication Year
+                </label>
+
+                <input
+                    type="number"
+                    name="publication_year"
+                    class="form-control"
+                    required
+                >
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Quantity
+                </label>
+
+                <input
+                    type="number"
+                    name="quantity"
+                    class="form-control"
+                    required
+                >
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Author
+                </label>
+
+                <select
+                    name="author_id"
+                    class="form-select"
+                    required
+                >
+
+                    {% for author in authors %}
+
+                        <option value="{{ author.id }}">
+
+                            {{ author.name }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Category
+                </label>
+
+                <select
+                    name="category_id"
+                    class="form-select"
+                    required
+                >
+
+                    {% for category in categories %}
+
+                        <option value="{{ category.id }}">
+
+                            {{ category.name }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <div class="d-flex gap-2">
+
+                <button
+                    type="submit"
+                    class="btn btn-success w-100"
+                >
+
+                    Create Book
+
+                </button>
+
+                <a
+                    href="{{ url_for('book_bp.get_books') }}"
+                    class="btn btn-secondary w-100"
+                >
+
+                    Cancel
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

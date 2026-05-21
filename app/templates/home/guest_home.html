@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Library LMS
+{% endblock %}
+
+{% block content %}
+
+<div class="text-center py-5">
+
+    <h1 class="display-3 fw-bold mb-4">
+
+        Library Management System
+
+    </h1>
+
+    <p class="fs-4 mb-5">
+
+        Manage books, borrows, authors and categories easily.
+
+    </p>
+
+    <div class="d-flex justify-content-center gap-3">
+
+        <a
+            href="{{ url_for('user_bp.login') }}"
+            class="btn btn-primary btn-lg"
+        >
+
+            Login
+
+        </a>
+
+        <a
+            href="{{ url_for('user_bp.register') }}"
+            class="btn btn-success btn-lg"
+        >
+
+            Register
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

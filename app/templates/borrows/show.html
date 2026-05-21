@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Borrow Details
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-7">
+
+        <div class="card text-center">
+
+            <h1 class="mb-4">
+                Borrow Details
+            </h1>
+
+            <h2 class="mb-3">
+                Borrow #{{ borrow.id }}
+            </h2>
+
+            <p class="fs-5">
+
+                User ID:
+                {{ borrow.user_id }}
+
+            </p>
+
+            <p class="fs-5">
+
+                Book ID:
+                {{ borrow.book_id }}
+
+            </p>
+
+            <p class="fs-5">
+
+                Status:
+                {{ borrow.status }}
+
+            </p>
+
+            <p class="fs-5">
+
+                Borrow Date:
+                {{ borrow.borrow_date }}
+
+            </p>
+
+            <p class="fs-5">
+
+                Return Date:
+                {{ borrow.return_date }}
+
+            </p>
+
+            <div class="mt-4 d-flex justify-content-center gap-3">
+
+                {% if borrow.status != 'returned' %}
+
+                    {% if session.get('role') == 'admin'
+                          or session.get('user_id') == borrow.user_id %}
+
+                        <form
+                            action="{{ url_for('borrow_bp.return_book', borrow_id=borrow.id) }}"
+                            method="POST"
+                        >
+
+                            <button
+                                type="submit"
+                                class="btn btn-warning"
+                            >
+
+                                Return Book
+
+                            </button>
+
+                        </form>
+
+                    {% endif %}
+
+                {% endif %}
+
+                <a
+                    href="{{ url_for('borrow_bp.get_borrows') }}"
+                    class="btn btn-secondary"
+                >
+
+                    Back
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Book Details
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-7">
+
+        <div class="card text-center">
+
+            <!-- Error Message -->
+            {% if error %}
+
+                <div class="alert alert-danger mb-4">
+
+                    {{ error }}
+
+                </div>
+
+            {% endif %}
+
+            <img
+                src="{{ url_for('static', filename='images/books/' + book.image) }}"
+                class="img-fluid rounded mb-4"
+                style="
+                    max-height: 500px;
+                    object-fit: cover;
+                "
+            >
+
+            <h1 class="mb-4">
+                {{ book.title }}
+            </h1>
+
+            <p class="fs-5">
+
+                Publication Year:
+                {{ book.publication_year }}
+
+            </p>
+
+            <p class="fs-5">
+
+                Quantity:
+                {{ book.quantity }}
+
+            </p>
+
+            <div class="mt-4 d-flex justify-content-center gap-3 flex-wrap">
+
+                {% if session.get('role') == 'admin' %}
+
+                    <a
+                        href="{{ url_for('book_bp.edit_book', book_id=book.id) }}"
+                        class="btn btn-warning"
+                    >
+
+                        Edit
+
+                    </a>
+
+
+                    <!-- Delete -->
+                    <form
+                        action="{{ url_for('book_bp.delete_book', book_id=book.id) }}"
+                        method="POST"
+                    >
+
+                        <button
+                            type="submit"
+                            class="btn btn-danger"
+                        >
+
+                            Delete
+
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+                <a
+                    href="{{ url_for('book_bp.get_books') }}"
+                    class="btn btn-secondary"
+                >
+
+                    Back
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

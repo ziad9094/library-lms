@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Delete Book
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-6">
+
+        <div class="card text-center p-5">
+
+            <h1 class="mb-4 text-danger">
+
+                Delete Book
+
+            </h1>
+
+            <h3 class="mb-4">
+
+                Are you sure you want to delete:
+
+            </h3>
+
+            <h2 class="mb-5">
+
+                "{{ book.title }}"
+
+            </h2>
+
+            <form
+                action="{{ url_for('book_bp.delete_book', book_id=book.id) }}"
+                method="POST"
+            >
+
+                <div class="d-flex justify-content-center gap-3">
+
+                    <button
+                        type="submit"
+                        class="btn btn-danger"
+                    >
+
+                        Yes, Delete
+
+                    </button>
+
+                    <a
+                        href="{{ url_for('book_bp.get_books') }}"
+                        class="btn btn-secondary"
+                    >
+
+                        Cancel
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

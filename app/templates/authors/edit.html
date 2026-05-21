@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Edit Author
+{% endblock %}
+
+{% block content %}
+
+{% if session.get('role') != 'admin' %}
+
+    <div class="alert alert-danger text-center">
+
+        Only admins can edit authors.
+
+    </div>
+
+{% else %}
+
+<div class="form-container">
+
+    <div class="card">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <h1>
+                Edit Author
+            </h1>
+
+            <span class="badge bg-danger">
+
+                ADMIN
+
+            </span>
+
+        </div>
+
+        <form method="POST">
+
+            <!-- AUTHOR NAME -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Author Name
+                </label>
+
+                <input
+                    type="text"
+                    name="name"
+                    value="{{ author.name }}"
+                    class="form-control"
+                    required
+                >
+
+            </div>
+
+
+            <!-- COUNTRY -->
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Country
+                </label>
+
+                <input
+                    type="text"
+                    name="country"
+                    value="{{ author.country }}"
+                    class="form-control"
+                    required
+                >
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <div class="d-flex gap-2">
+
+                <button
+                    type="submit"
+                    class="btn btn-warning w-100"
+                >
+
+                    Update Author
+
+                </button>
+
+                <a
+                    href="{{ url_for('author_bp.get_authors') }}"
+                    class="btn btn-secondary w-100"
+                >
+
+                    Cancel
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Login
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-5 col-md-7">
+
+        <div class="card p-4">
+
+            <div class="text-center mb-4">
+
+                <h1 class="fw-bold">
+                    Welcome Back
+                </h1>
+
+                <p class="text-light">
+                    Login to your account
+                </p>
+
+            </div>
+
+            {% if error %}
+
+                <div class="alert alert-danger">
+
+                    {{ error }}
+
+                </div>
+
+            {% endif %}
+
+            <form method="POST">
+
+                <!-- EMAIL -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        name="email"
+                        class="form-control"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="mb-4">
+
+                    <label class="form-label">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        name="password"
+                        class="form-control"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- BUTTON -->
+
+                <button
+                    type="submit"
+                    class="btn btn-primary w-100"
+                >
+
+                    Login
+
+                </button>
+
+            </form>
+
+
+            <!-- REGISTER -->
+
+            <div class="text-center mt-4">
+
+                <p class="text-light">
+
+                    Don't have an account?
+
+                    <a
+                        href="{{ url_for('user_bp.register') }}"
+                        class="text-info text-decoration-none fw-bold"
+                    >
+
+                        Register
+
+                    </a>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

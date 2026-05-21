@@ -1,0 +1,360 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    User Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-wrapper">
+
+    <!-- Welcome -->
+    <h1 class="welcome-title">
+
+        Welcome Back,
+        <span class="text-info">
+            {{ session['name'] }}
+        </span> 👋
+
+    </h1>
+
+
+    <!-- Top Cards -->
+    <div class="row g-4 mb-5">
+
+        <!-- Available Books -->
+        <div class="col-lg-6 col-md-6">
+
+            <div class="dashboard-card">
+
+                <div class="icon-circle blue">
+
+                    <i class="fa-solid fa-book"></i>
+
+                </div>
+
+                <h2>
+                    {{ available_books_count }}
+                </h2>
+
+                <p>
+                    Available Books
+                </p>
+
+                <a
+                    href="{{ url_for('book_bp.get_books') }}"
+                    class="dashboard-btn blue-btn"
+                >
+
+                    Browse Books
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- My Borrows -->
+        <div class="col-lg-6 col-md-6">
+
+            <div class="dashboard-card">
+
+                <div class="icon-circle green">
+
+                    <i class="fa-solid fa-file-lines"></i>
+
+                </div>
+
+                <h2>
+                    {{ my_borrows|length }}
+                </h2>
+
+                <p>
+                    My Borrows
+                </p>
+
+                <a
+                    href="{{ url_for('borrow_bp.get_borrows') }}"
+                    class="dashboard-btn green-btn"
+                >
+
+                    My Borrow Records
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Books -->
+    <h2 class="section-title mb-4">
+        Available Books
+    </h2>
+
+
+    <div class="row">
+
+        {% for book in books %}
+
+            <div class="col-lg-4 col-md-6 mb-4">
+
+                <div class="card h-100 p-3">
+
+                    <img
+                        src="{{ url_for('static', filename='images/books/' + book.image) }}"
+                        class="card-img-top mb-3"
+                        style="
+                            height: 250px;
+                            object-fit: cover;
+                            border-radius: 20px;
+                        "
+                    >
+
+                    <h4>
+                        {{ book.title }}
+                    </h4>
+
+                    <p>
+                        Quantity:
+                        {{ book.quantity }}
+                    </p>
+
+                    <a
+                        href="{{ url_for('borrow_bp.borrow_book', book_id=book.id) }}"
+                        class="btn btn-success w-100"
+                    >
+
+                        Borrow
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<style>
+
+.dashboard-wrapper{
+
+    padding: 30px;
+    border-radius: 40px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #020f2d,
+            #08173b,
+            #020f2d
+        );
+
+}
+
+.welcome-title{
+
+    color: white;
+    font-size: 55px;
+    font-weight: 800;
+
+    margin-bottom: 50px;
+
+}
+
+.dashboard-card{
+
+    position: relative;
+
+    background:
+        linear-gradient(
+            145deg,
+            #1e2945,
+            #222d4d
+        );
+
+    border-radius: 25px;
+
+    padding: 40px 30px;
+
+    text-align: center;
+
+    overflow: hidden;
+
+    height: 100%;
+
+    color: white;
+
+    transition: all 0.4s ease;
+
+    cursor: pointer;
+
+}
+
+.dashboard-card:hover{
+
+    transform:
+        translateY(-10px)
+        scale(1.02);
+
+    box-shadow:
+        0 20px 40px rgba(0,0,0,0.35);
+
+}
+
+.dashboard-card::before{
+
+    content: '';
+
+    position: absolute;
+
+    top: -40px;
+    right: -40px;
+
+    width: 160px;
+    height: 160px;
+
+    background: rgba(61, 168, 255, 0.15);
+
+    border-radius: 50%;
+
+    transition: all 0.4s ease;
+
+}
+
+.dashboard-card:hover::before{
+
+    transform: scale(1.15);
+
+}
+
+.icon-circle{
+
+    width: 80px;
+    height: 80px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: auto auto 25px;
+
+    font-size: 30px;
+
+    color: white;
+
+    transition: all 0.4s ease;
+
+}
+
+.dashboard-card:hover .icon-circle{
+
+    transform:
+        rotate(8deg)
+        scale(1.08);
+
+}
+
+.blue{
+
+    background:
+        linear-gradient(
+            135deg,
+            #2d7cff,
+            #3ab0ff
+        );
+
+}
+
+.green{
+
+    background:
+        linear-gradient(
+            135deg,
+            #29d66f,
+            #49e37f
+        );
+
+}
+
+.dashboard-card h2{
+
+    font-size: 50px;
+    font-weight: 800;
+
+}
+
+.dashboard-card p{
+
+    color: #cfd7e6;
+
+    margin-bottom: 30px;
+
+}
+
+.dashboard-btn{
+
+    display: block;
+
+    width: 100%;
+
+    padding: 14px;
+
+    border-radius: 12px;
+
+    text-decoration: none;
+
+    color: white;
+
+    font-weight: 700;
+
+    transition: all 0.3s ease;
+
+}
+
+.dashboard-card:hover .dashboard-btn{
+
+    transform: scale(1.04);
+
+}
+
+.blue-btn{
+
+    background:
+        linear-gradient(
+            135deg,
+            #2d7cff,
+            #3ab0ff
+        );
+
+}
+
+.green-btn{
+
+    background:
+        linear-gradient(
+            135deg,
+            #29d66f,
+            #49e37f
+        );
+
+}
+
+.section-title{
+
+    color: white;
+    font-weight: 700;
+
+}
+
+</style>
+{% endblock %}

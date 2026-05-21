@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Create Category
+{% endblock %}
+
+{% block content %}
+
+{% if session.get('role') != 'admin' %}
+
+    <div class="alert alert-danger text-center">
+
+        Only admins can create categories.
+
+    </div>
+
+{% else %}
+
+<div class="form-container">
+
+    <div class="card">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <h1>
+                Create Category
+            </h1>
+
+            <span class="badge bg-danger">
+
+                ADMIN
+
+            </span>
+
+        </div>
+
+        <form method="POST">
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Category Name
+                </label>
+
+                <input
+                    type="text"
+                    name="name"
+                    class="form-control"
+                    placeholder="Enter category name"
+                    required
+                >
+
+            </div>
+
+
+            <div class="d-flex gap-2">
+
+                <button
+                    type="submit"
+                    class="btn btn-success w-100"
+                >
+
+                    Create Category
+
+                </button>
+
+                <a
+                    href="{{ url_for('category_bp.get_categories') }}"
+                    class="btn btn-secondary w-100"
+                >
+
+                    Cancel
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

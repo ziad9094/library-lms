@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Borrow Records
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h1 class="page-title">
+        Borrow Records
+    </h1>
+
+    <!-- USER ONLY -->
+
+    {% if session.get('role') == 'user' %}
+
+        <a
+            href="{{ url_for('borrow_bp.borrow_book') }}"
+            class="btn btn-primary"
+        >
+
+            Borrow Book
+
+        </a>
+
+    {% endif %}
+
+</div>
+
+
+<div class="row">
+
+    {% for borrow in borrows %}
+
+        <div class="col-lg-4 col-md-6 mb-4">
+
+            <div class="card h-100">
+
+                <!-- BOOK TITLE -->
+
+                <h3 class="mb-3">
+
+                    {{ borrow.book.title }}
+
+                </h3>
+
+
+                <!-- USER -->
+
+                <p>
+
+                    <strong>User:</strong>
+
+                    {{ borrow.user.name }}
+
+                </p>
+
+
+                <!-- STATUS -->
+
+                <p>
+
+                    <strong>Status:</strong>
+
+                    {% if borrow.status == 'borrowed' %}
+
+                        <span class="badge bg-success">
+
+                            Borrowed
+
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge bg-secondary">
+
+                            Returned
+
+                        </span>
+
+                    {% endif %}
+
+                </p>
+
+
+                <!-- BORROW DATE -->
+
+                <p>
+
+                    <strong>Borrow Date:</strong>
+
+                    <br>
+
+                    {{ borrow.borrow_date.strftime('%Y-%m-%d %H:%M') }}
+
+                </p>
+
+
+                <!-- RETURN DATE -->
+
+                <p>
+
+                    <strong>Return Date:</strong>
+
+                    <br>
+
+                    {% if borrow.return_date %}
+
+                        {{ borrow.return_date.strftime('%Y-%m-%d %H:%M') }}
+
+                    {% else %}
+
+                        Not Returned Yet
+
+                    {% endif %}
+
+                </p>
+
+
+                <!-- BUTTONS -->
+
+                <div class="mt-3 d-flex gap-2 flex-wrap">
+
+                    <!-- VIEW -->
+
+                    <a
+                        href="{{ url_for('borrow_bp.show_borrow', borrow_id=borrow.id) }}"
+                        class="btn btn-info"
+                    >
+
+                        View
+
+                    </a>
+
+
+                    <!-- RETURN -->
+
+                    {% if borrow.status != 'returned' %}
+
+                        {% if session.get('role') == 'admin'
+                              or session.get('user_id') == borrow.user_id %}
+
+                            <form
+                                action="{{ url_for('borrow_bp.return_book', borrow_id=borrow.id) }}"
+                                method="POST"
+                            >
+
+                                <button
+                                    type="submit"
+                                    class="btn btn-warning"
+                                >
+
+                                    Return
+
+                                </button>
+
+                            </form>
+
+                        {% endif %}
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Category Details
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-6">
+
+        <div class="card text-center">
+
+            <h1 class="mb-4">
+                Category Details
+            </h1>
+
+            <h2 class="mb-4">
+                {{ category.name }}
+            </h2>
+
+            <div class="d-flex justify-content-center gap-3">
+
+                {% if session.get('role') == 'admin' %}
+
+                    <a
+                        href="{{ url_for('category_bp.edit_category', category_id=category.id) }}"
+                        class="btn btn-warning"
+                    >
+
+                        Edit
+
+                    </a>
+
+                {% endif %}
+
+                <a
+                    href="{{ url_for('category_bp.get_categories') }}"
+                    class="btn btn-secondary"
+                >
+
+                    Back
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

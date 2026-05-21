@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Author Details
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-6">
+
+        <div class="card text-center">
+
+            <h1 class="mb-4">
+                Author Details
+            </h1>
+
+            <h2 class="mb-3">
+                {{ author.name }}
+            </h2>
+
+            <p class="fs-5">
+
+                Country:
+                {{ author.country }}
+
+            </p>
+
+            <div class="mt-4 d-flex justify-content-center gap-3">
+
+                {% if session.get('role') == 'admin' %}
+
+                    <a
+                        href="{{ url_for('author_bp.edit_author', author_id=author.id) }}"
+                        class="btn btn-warning"
+                    >
+
+                        Edit
+
+                    </a>
+
+                {% endif %}
+
+                <a
+                    href="{{ url_for('author_bp.get_authors') }}"
+                    class="btn btn-secondary"
+                >
+
+                    Back
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

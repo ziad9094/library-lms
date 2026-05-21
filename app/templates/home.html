@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Home
+{% endblock %}
+
+{% block content %}
+
+<div class="row align-items-center min-vh-75">
+
+    <div class="col-lg-6">
+
+        <h1 class="display-3 fw-bold mb-4">
+
+            Library
+            Management
+            System
+
+        </h1>
+
+        <p class="fs-4 text-light mb-4">
+
+            Manage books, authors,
+            categories, and borrow records
+            with a modern dashboard.
+
+        </p>
+
+        <div class="d-flex gap-3 flex-wrap">
+
+            <a
+                href="/books"
+                class="btn btn-primary btn-lg"
+            >
+
+                Explore Books
+
+            </a>
+
+            <a
+                href="/register"
+                class="btn btn-success btn-lg"
+            >
+
+                Get Started
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-lg-6 text-center">
+
+        <img
+            src="https://cdn-icons-png.flaticon.com/512/2232/2232688.png"
+            class="img-fluid"
+            style="max-width: 400px;"
+        >
+
+    </div>
+
+</div>
+
+
+<!-- FEATURES -->
+
+<div class="row mt-5">
+
+    <div class="col-lg-4 mb-4">
+
+        <div class="card text-center h-100 p-4">
+
+            <h2 class="mb-3">
+                📚 Books
+            </h2>
+
+            <p>
+
+                Add, edit and manage
+                all library books easily.
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-lg-4 mb-4">
+
+        <div class="card text-center h-100 p-4">
+
+            <h2 class="mb-3">
+                👨‍💼 Authors
+            </h2>
+
+            <p>
+
+                Organize authors
+                and their information.
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-lg-4 mb-4">
+
+        <div class="card text-center h-100 p-4">
+
+            <h2 class="mb-3">
+                🔄 Borrows
+            </h2>
+
+            <p>
+
+                Track borrowed books
+                and return operations.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

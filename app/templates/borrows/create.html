@@ -1,0 +1,145 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Borrow Book
+{% endblock %}
+
+{% block content %}
+
+{% if session.get('role') != 'user' %}
+
+    <div class="alert alert-danger text-center">
+
+        Only users can borrow books.
+
+    </div>
+
+{% else %}
+
+<div class="form-container">
+
+    <div class="card">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <h1>
+                Borrow Book
+            </h1>
+
+            <span class="badge bg-primary">
+
+                USER
+
+            </span>
+
+        </div>
+
+
+        <!-- ERROR -->
+
+        {% if error %}
+
+            <div class="alert alert-danger">
+
+                {{ error }}
+
+            </div>
+
+        {% endif %}
+
+
+        <form method="POST">
+
+            <!-- USER -->
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    User
+                </label>
+
+                <!-- hidden id -->
+
+                <input
+                    type="hidden"
+                    name="user_id"
+                    value="{{ user.id }}"
+                >
+
+                <!-- visible name -->
+
+                <input
+                    type="text"
+                    class="form-control"
+                    value="{{ user.name }}"
+                    disabled
+                >
+
+            </div>
+
+
+            <!-- BOOK -->
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Select Book
+                </label>
+
+                <select
+                    name="book_id"
+                    class="form-select"
+                    required
+                >
+
+                    {% for book in books %}
+
+                        <option
+                            value="{{ book.id }}"
+                            {% if selected_book_id|int == book.id %}selected{% endif %}
+                        >
+
+                            {{ book.title }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <div class="d-flex gap-2">
+
+                <button
+                    type="submit"
+                    class="btn btn-success w-100"
+                >
+
+                    Borrow Book
+
+                </button>
+
+                <a
+                    href="{{ url_for('borrow_bp.get_borrows') }}"
+                    class="btn btn-secondary w-100"
+                >
+
+                    Cancel
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+{% endblock %}
